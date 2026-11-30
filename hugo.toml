@@ -28,6 +28,12 @@ titleCaseStyle = 'none'         # Keep tags as all lowercase
   smartTOC = true
   list.showSummary = true
 
+  dateFormat = "Jan 02 2006 15:04:05 -0700"         #RFC822Z
+  #dateFormat = "02 Jan 06 15:04 MST"               #RFC822
+  #dateFormat = "02 Jan 06 15:04 -0700"             #RFC822Z 
+  #dateFormat = "Mon, 02 Jan 2006 15:04:05 -0700"   #RFC1123Z
+  # https://pkg.go.dev/time#pkg-constants
+
   logo = "/img/phoenix_512_1.png"
   defaultBackgroundImage = "/images/background.jpeg"
   defaultFeaturedImage = "/images/featured.jpeg"
