@@ -1,6 +1,6 @@
 ---
 title: "Patching Ubuntu"
-date: 2026-11-01T16:57:08+08:00
+date: 2026-11-02T07:57:08+08:00
 tags: [ "hardening", "oneliner",  "ubuntu" ]
 categories: [ "Essential", "Posts"  ]
 summary: "Patching Ubuntu OS with one-liner."
