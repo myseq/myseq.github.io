@@ -174,34 +174,40 @@ titleCaseStyle = 'none'         # Keep tags as all lowercase
   weight = 34
 
 [[menu.main]]
+  name = "The Story of RSA-8"
+  parent = "Content"
+  pageRef = "rsa-8"
+  weight = 35
+
+[[menu.main]]
   name = "Links"
   parent = "Content"
   pageRef = "links"
-  weight = 35
+  weight = 36
 
 [[menu.main]]
   name = " - - - - "
   parent = "Content"
   pageRef = "separator"
-  weight = 36
+  weight = 37
 
 [[menu.main]]
   name = "~/.plan"
   parent = "Content"
   pageRef = "plan"
-  weight = 37
+  weight = 38
 
 [[menu.main]]
   name = "~/.projects"
   parent = "Content"
   pageRef = "projects"
-  weight = 38
+  weight = 39
 
 [[menu.main]]
   name = "~/.voice"
   parent = "Content"
   pageRef = "voice"
-  weight = 39
+  weight = 40
 
 [[menu.main]]
   name = "[Cloudflare]"
