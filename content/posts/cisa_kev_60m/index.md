@@ -6,7 +6,7 @@ categories: [ "Posts"  ]
 summary: "After 60 months with KEV, more updates from AI."
 series: [ "CISA_KEV" ]
 series_order: 9
-draft: false
+draft: true
 ---
 {{< lead >}}
 
