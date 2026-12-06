@@ -1,6 +1,6 @@
 ---
 title: "Year 2026 (for me)"
-date: 2026-12-12T20:24:11+08:00
+date: 2026-12-16T19:18:11+08:00
 tags: [ "yearly" ]
 categories: [ "MeTime"  ]
 summary: "Summarizing year 2026 with ... "
