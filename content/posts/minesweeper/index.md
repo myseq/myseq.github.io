@@ -11,11 +11,11 @@ draft: false
 {{< /lead >}}
 
 {{< gallery >}}
-  <img src="mine1.png" class="grid-w70" />
-  <img src="mine5.png" class="grid-w50" />
-  <img src="mine4.png" class="grid-w45" />
-  <img src="mine2.png" class="grid-w60" />
-  <img src="mine3.png" class="grid-w60" />
+  <img src="mine8.png" class="grid-w70" />
+  <img src="mine6.png" class="grid-w45" />
+  <img src="mine5.png" class="grid-w45" />
+  <img src="mine88.png" class="grid-w45" />
+  <img src="mine3.png" class="grid-w40" />
 {{< /gallery >}}
 
 
