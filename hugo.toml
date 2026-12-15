@@ -129,7 +129,6 @@ titleCaseStyle = 'none'         # Keep tags as all lowercase
   excludedKinds = ["taxonomy", "term"]
 
 
-
 [taxonomies]
   tag = "tags"
   category = "categories"
