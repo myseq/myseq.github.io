@@ -114,22 +114,23 @@ However, passkeys significantly reduce the classic fake-login-page attack path.
 ## Form 2
 
 **Objective**
-: Phishing for information
+: Phishing for information.
 : The attacker wants the victim to disclose sensitive or actionable information directly.
 
 Examples include:
 
-- Identity card or passport details
-- Date of birth and home address
-- Bank account or payment-card information
-- Customer records
-- Employee information
-- Salary details or payslips
-- Internal documents
-- Business plans or confidential project information
-- One-time passwords or account recovery information
+ - Identity card or passport details
+ - Date of birth and home address
+ - secret questions and answers
+ - Bank account or payment-card information
+ - Customer records
+ - Employee information
+ - Salary details or payslips
+ - Internal documents
+ - Business plans or confidential project information
+ - One-time passwords or account recovery information
 
-### Typical attack flow
+### Attack Flow
 
 ```text
 Phishing message
@@ -143,37 +144,37 @@ Victim submits the information
 Attacker collects and abuses it
 ```
 
-The website does not need to be completely unknown. It may be:
+The website does not need to be completely unknown. 
+It may be:
 
-- A look-alike domain
-- A compromised legitimate website
-- An abused cloud-hosted form
-- A page hosted on a normally trusted service
-- A newly registered domain with no established reputation
+ - A look-alike domain
+ - A compromised legitimate website
+ - An abused cloud-hosted form
+ - A page hosted on a normally trusted service
+ - A newly registered domain with no established reputation
 
 The important distinction is the attacker's objective, not whether the website is familiar.
 
-### Common and formal names
+**Phishing for Information**
+: This is also the name used by MITRE ATT&CK for technique **T1598**. 
+: MITRE's category includes attempts to obtain credentials or other actionable information, so it overlaps with credential phishing.
 
-The most useful name for this category is:
+Sometimes, this form of phishing is also known as **Sensitive-information phishing**.
 
-- **Phishing for Information**
+### Mitigation
 
-This is also the name used by MITRE ATT&CK for technique **T1598**. MITRE's category includes attempts to obtain credentials or other actionable information, so it overlaps with credential phishing.
+Education.
 
-For an internal control model, the following narrower label may be easier to understand:
+## Form 3
 
-- **Sensitive-information phishing**
+**Objective**
+: Malware-based phishing.
+: The attacker uses phishing as the initial delivery mechanism to compromise the victim's endpoint or system. 
+: The user may be persuaded to open an attachment, download and install a malicious package, or visit a malicious website. 
 
-However, this is a practical architectural label rather than the formal MITRE technique name.
+In some cases, simply loading malicious web content may be sufficient if the browser or another component contains an exploitable vulnerability.
 
-## Form 3: Malware-based phishing
-
-### Objective
-
-The attacker uses phishing as the initial delivery mechanism to compromise the victim's endpoint or system. The user may be persuaded to open an attachment, download and install a malicious package, or visit a malicious website. In some cases, simply loading malicious web content may be sufficient if the browser or another component contains an exploitable vulnerability.
-
-### Typical attack flow
+### Attack Flow
 
 ```text
 Phishing message
@@ -193,11 +194,11 @@ The phishing attack is the **delivery or social-engineering stage**. Ransomware 
 
 Important controls include secure email and web filtering, browser and operating-system patching, application control, endpoint detection and response, least privilege, attack-surface reduction, and network segmentation.
 
-## Form 4: Action or transaction phishing
+## Form 4
 
-### Objective
-
-The attacker does not necessarily need to steal credentials, collect sensitive data, or execute malware. Instead, the attacker persuades an authorized person to perform a legitimate function for a fraudulent purpose.
+**Objective**
+: Action or transaction phishing
+: The attacker does not necessarily need to steal credentials, collect sensitive data, or execute malware. Instead, the attacker persuades an authorized person to perform a legitimate function for a fraudulent purpose.
 
 Examples include:
 
@@ -208,7 +209,7 @@ Examples include:
 - Redirecting an invoice payment
 - Authorizing access that the victim believes is legitimate
 
-### Typical attack flow
+### Attack Flow
 
 ```text
 Impersonated executive, supplier, colleague, or business partner
