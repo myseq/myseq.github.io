@@ -124,8 +124,7 @@ Highlights:
   options: {
     plugins: {
       legend: { display: false },
-      title: { display: true, color: 'white', font: { size: 18, weight: 'bold' }, text: 'Distribution of KEV (by_month) vs mean =
-147.16666666666666' }
+      title: { display: true, color: 'white', font: { size: 18, weight: 'bold' }, text: 'Distribution of KEV (by_month) vs mean = 147.16666666666666' }
     }
   }
 
