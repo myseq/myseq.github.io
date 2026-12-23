@@ -38,6 +38,9 @@ Highlights:
 
 ## Current State
 
+Below are the current state based on CISA KEV catalog since 2021.
+
+
   {{< chart >}}
   type: "doughnut",
   options: {
@@ -137,6 +140,7 @@ Highlights:
 | :-: | :-: | :-: | :-: | :-: | :-: | :-: | :-: | :-: | :-: | :-: | :-: |
 |53|77|196|205|294|221|112|100|135|121|171|81|
 
+*This is the distribution of KEV added for 60 months.*
 
 
 
