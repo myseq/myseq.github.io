@@ -1,9 +1,9 @@
 ---
-title: "Four Objectives of Phishing: Understanding What the Attacker Wants"
+title: "Understanding What the Phishing Attacker Wants"
 date : 2026-11-23T11:29:58+08:00
 tags : [ "attack", "passkeys", "phishing"  ]
 categories : [ "Posts" ]
-summary: "A practical model for understanding phishing by four attacker objectives: stealing authentication, stealing information, compromising systems, and inducing fraudulent actions."
+summary: "A practical model for understanding attacker's objectives in phishing attacks."
 draft: false
 ---
 
@@ -18,7 +18,7 @@ This article is to provide a practical model for understanding the 4 objectives 
 Phishing is often discussed as if it were a single type of attack. 
 In practice, phishing can pursue different objectives, and those objectives require different security controls.
 
-Here, we separates phishing into 4 primary objectives:
+Here, we separates phishing into 4 primary forms based on their objectives:
 
  1. **Credential phishing**: steal authentication information.
  1. **Phishing for information**: obtain sensitive or actionable information.
@@ -31,35 +31,33 @@ Here, we separates phishing into 4 primary objectives:
 {{< alert icon="fire" >}}
 **What is phishing?**
 
-Phishing is a social-engineering attack in which an attacker uses a deceptive message, website, form, phone call, or other communication to persuade a victim to take an unsafe action.
+*Phishing is a social-engineering attack in which an attacker uses a deceptive message, website, form, phone call, or other communication to persuade a victim to take an unsafe action.*
 
-The unsafe action may include:
+*The unsafe action may include:*
 
-- Entering login credentials into a fake website
-- Disclosing personal, financial, customer, or corporate information
-- Approving an unexpected authentication request
-- Authorizing access through a malicious consent page
-- Making a fraudulent payment
-- Opening a malicious attachment or installing software
-
-This article focuses on the first two objectives: stealing authentication data and stealing other sensitive information.
+- *Entering login credentials into a fake website*
+- *Disclosing personal, financial, customer, or corporate information*
+- *Approving an unexpected authentication request*
+- *Authorizing access through a malicious consent page*
+- *Making a fraudulent payment*
+- *Opening a malicious attachment or installing software*
 
 {{< /alert  >}}
 
 
-## 1: Credential phishing
+## Form 1
 
-### Objective
+**Objective**
+: Credential phishing.
+: The attacker wants to obtain information that can be used to authenticate as the victim, such as:
 
-The attacker wants to obtain information that can be used to authenticate as the victim, such as:
+ - Username and password
+ - One-time password
+ - Authentication recovery code
+ - Security question answers
+ - Session token or authenticated browser session
 
-- Username and password
-- One-time password
-- Authentication recovery code
-- Security question answers
-- Session token or authenticated browser session
-
-### Typical attack flow
+### Attack Flow
 
 ```text
 Phishing message
@@ -73,30 +71,32 @@ Attacker captures or relays the information
 Attacker attempts to access the real service
 ```
 
-For example, an email may claim that the victim's Microsoft 365 account requires urgent verification. The link leads to a website designed to resemble the genuine Microsoft sign-in page. Information entered into that page is sent to the attacker.
+For example, an email may claim that the victim's Microsoft 365 account requires urgent verification. 
+The link leads to a website designed to resemble the genuine Microsoft sign-in page in which is a faked-login page. 
+Login credential (username/password) entered into that page is sent to the attacker.
 
-### Common names
+{{< alert icon="fire" >}}
+**Credential Phishing**
 
-This form is commonly called:
+This is also commonly known as: - **Credential phishing** - **Credential harvesting** - **Credential-harvesting phishing** - **Phishing to obtain login credentials**
+{{< /alert >}}
 
-- **Credential phishing**
-- **Credential harvesting**
-- **Credential-harvesting phishing**
-- **Phishing to obtain login credentials**
+### Mitigation
 
-For internal policies and security architecture documents, **credential phishing** is a clear and practical label.
+This form of phishing can be mitigated by **Password Managers** and **Passkeys**.
 
-## How password managers and passkeys help
+**Password managers**
 
-### Password managers
+A password manager normally associates a saved password with the legitimate website's domain.
+If the victim visits an imitation domain, the password manager should not automatically fill the saved credentials.
 
-A password manager normally associates a saved password with the legitimate website's domain. If the victim visits an imitation domain, the password manager should not automatically fill the saved credentials.
+This provides a useful warning, but it is not absolute protection. 
+A user may still manually copy or type a password into the fake website.
 
-This provides a useful warning, but it is not absolute protection. A user may still manually copy or type a password into the fake website.
+**Passkeys**
 
-### Passkeys
-
-Passkeys provide stronger protection because authentication is cryptographically bound to the legitimate website or service. A passkey registered for the legitimate site cannot normally be used on a look-alike phishing domain.
+Passkeys provide stronger protection because authentication is cryptographically bound to the legitimate website or service. 
+A passkey registered for the legitimate site cannot normally be used on a look-alike phishing domain.
 
 Unlike a password, there is no reusable passkey secret that the user can type into a phishing form.
 
@@ -107,9 +107,13 @@ Therefore:
 | Password manager | Strong mitigation, but users may bypass it |
 | Passkey | Very strong, phishing-resistant mitigation |
 
-Passkeys do not eliminate every account-takeover technique. Attackers may still use social engineering, account recovery abuse, malicious OAuth consent, endpoint compromise, or session theft. However, passkeys significantly reduce the classic fake-login-page attack path.
+Passkeys do not eliminate every account-takeover technique. 
+Attackers may still use social engineering, account recovery abuse, malicious OAuth consent, endpoint compromise, or session theft. 
+However, passkeys significantly reduce the classic fake-login-page attack path.
 
-## Form 2: Phishing for information
+## Form 2
+
+: Phishing for information
 
 ### Objective
 
