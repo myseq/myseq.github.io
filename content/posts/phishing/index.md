@@ -163,7 +163,10 @@ Sometimes, this form of phishing is also known as **Sensitive-information phishi
 
 ### Mitigation
 
-Education.
+This most effective mitigation to this form of phishing attack is **Education**.
+
+Users are trained not to disclose sensitive information to any website during company trainings.
+And users must have a channel to ***challenge*** the source if there is any suspicious form of request (to fill up information or survey forms).
 
 ## Form 3
 
@@ -190,7 +193,15 @@ Endpoint compromise
 Possible credential theft, lateral movement, data theft, or ransomware
 ```
 
-The phishing attack is the **delivery or social-engineering stage**. Ransomware is a possible downstream payload or impact.
+The phishing attack is the **delivery or social-engineering stage**. 
+Ransomware is a possible downstream payload or impact.
+
+Often, this is also known as **drive-by attack** (most often a drive-by download or drive-by install). 
+It is a cyberattack that silently downloads or installs malicious software onto a device just because you visited a webpage—often with zero clicks or consent. [^1]
+
+[^1]: [Drive-by Download](https://en.wikipedia.org/wiki/Drive-by_download)
+
+### Mitigation
 
 Important controls include secure email and web filtering, browser and operating-system patching, application control, endpoint detection and response, least privilege, attack-surface reduction, and network segmentation.
 
@@ -202,12 +213,12 @@ Important controls include secure email and web filtering, browser and operating
 
 Examples include:
 
-- Approving a fraudulent payment
-- Changing a supplier's bank-account details
-- Purchasing gift cards for an impersonated executive
-- Approving an unexpected business request
-- Redirecting an invoice payment
-- Authorizing access that the victim believes is legitimate
+ - Approving a fraudulent payment
+ - Changing a supplier's bank-account details
+ - Purchasing gift cards for an impersonated executive
+ - Approving an unexpected business request
+ - Redirecting an invoice payment
+ - Authorizing access that the victim believes is legitimate
 
 ### Attack Flow
 
@@ -223,28 +234,36 @@ Victim intentionally performs an authorized action
 Fraudulent business outcome
 ```
 
-This category is common in business email compromise and payment fraud. Strong authentication alone cannot prevent it because the real, authorized user may perform the action.
+This category is common in business email compromise and payment fraud. 
+Strong authentication alone cannot prevent it because the real, authorized user may perform the action.
+
+### Mitigation
 
 Important controls therefore include independent verification, segregation of duties, dual approval, transaction limits, payment-change verification, fraud monitoring, and user awareness.
 
-### Do not confuse this with CSRF
+### Form 4 != CSRF
 
 Action or transaction phishing means the **human is socially engineered into intentionally performing the action**.
 
-If a crafted link instead exploits a web application so that the victim's authenticated browser automatically submits an unintended request, that is a technical exploitation scenario such as **Cross-Site Request Forgery (CSRF)**. Phishing may have delivered the malicious link, but CSRF is the vulnerability/exploitation mechanism.
+If a crafted link instead exploits a web application so that the victim's authenticated browser automatically submits an unintended request, that is a technical exploitation scenario such as **Cross-Site Request Forgery (CSRF)**. 
+
+Phishing may have delivered the malicious link, but CSRF is the vulnerability/exploitation mechanism.
 
 ```text
-Phishing link → victim clicks → vulnerable application / CSRF → unintended request
+Phishing link → victim clicks 
+                          ↓
+           vulnerable application / CSRF → unintended request
 ```
 
 That is different from:
 
 ```text
-Phishing request → victim is deceived → victim intentionally approves transaction
+Phishing request → victim is deceived 
+                          ↓
+           victim intentionally approves transaction
 ```
 
 > Nonetheless, phishing may serve as the delivery or social-engineering technique used to trigger exploitation of a CSRF vulnerability.
-
 
 
 ## Why passkeys do not solve the second form
