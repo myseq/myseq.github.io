@@ -13,7 +13,7 @@ draft: false
 
 This article is to provide a practical model for understanding the 4 objectives of phishing.
 
-## Objectives
+## Phishing Objectives
 
 Phishing is often discussed as if it were a single type of attack. 
 In practice, phishing can pursue different objectives, and those objectives require different security controls.
@@ -57,7 +57,7 @@ Here, we separates phishing into 4 primary forms based on their objectives:
      - Security question answers
      - Session token or authenticated browser session
 
-### Attack Flow
+#### Attack Flow
 
 ```text
 Phishing message
@@ -81,7 +81,7 @@ Login credential (username/password) entered by victim into that page is *sent* 
 This is also commonly known as: **Credential phishing**, **Credential harvesting**, **Credential-harvesting phishing**, **Phishing to obtain login credentials**
 {{< /alert >}}
 
-### Mitigation
+#### Mitigation
 
 This form of phishing can be mitigated by **Password Managers** and **Passkeys**.
 
@@ -130,7 +130,7 @@ Examples include:
  - Business plans or confidential project information
  - One-time passwords or account recovery information
 
-### Attack Flow
+#### Attack Flow
 
 ```text
 Phishing message
@@ -161,7 +161,7 @@ The important distinction is the attacker's objective, not whether the website i
 
 Sometimes, this form of phishing is also known as **Sensitive-information phishing**.
 
-### Mitigation
+#### Mitigation
 
 This most effective mitigation to this form of phishing attack is **Education**.
 
@@ -177,7 +177,7 @@ And users must have a channel to ***challenge*** the source if there is any susp
 
 In some cases, simply loading malicious web content may be sufficient if the browser or another component contains an exploitable vulnerability.
 
-### Attack Flow
+#### Attack Flow
 
 ```text
 Phishing message
@@ -201,7 +201,7 @@ It is a cyberattack that silently downloads or installs malicious software onto 
 
 [^1]: [Drive-by Download](https://en.wikipedia.org/wiki/Drive-by_download)
 
-### Mitigation
+#### Mitigation
 
 Important controls include secure email and web filtering, browser and operating-system patching, application control, endpoint detection and response, least privilege, attack-surface reduction, and network segmentation.
 
@@ -220,7 +220,7 @@ Examples include:
  - Redirecting an invoice payment
  - Authorizing access that the victim believes is legitimate
 
-### Attack Flow
+#### Attack Flow
 
 ```text
 Impersonated executive, supplier, colleague, or business partner
@@ -237,11 +237,11 @@ Fraudulent business outcome
 This category is common in business email compromise and payment fraud. 
 Strong authentication alone cannot prevent it because the real, authorized user may perform the action.
 
-### Mitigation
+#### Mitigation
 
 Important controls therefore include independent verification, segregation of duties, dual approval, transaction limits, payment-change verification, fraud monitoring, and user awareness.
 
-### Form 4 != CSRF
+#### Form 4 != CSRF
 
 Action or transaction phishing means the **human is socially engineered into intentionally performing the action**.
 
@@ -266,9 +266,9 @@ Phishing request → victim is deceived
 > Nonetheless, phishing may serve as the delivery or social-engineering technique used to trigger exploitation of a CSRF vulnerability.
 
 
-## FAQ
+## The FAQ
 
-**1. Why passkeys do not solve the second form**
+**1. Why passkeys do not solve the second form?**
 
 A passkey protects an authentication exchange. 
 It does not decide whether a person should disclose information in an ordinary web form.
@@ -307,17 +307,19 @@ Email attachment → malware → Malware-based phishing
 Voice call → fraudulent payment request → Action / transaction phishing
 ```
 
-## Security Controls (6)
+## Defensive Layers
+
+Here, we try to cover 6 security controls that can provide as additional defensive layers.
 
 #### 1. Stop the phishing message
 
 Use controls such as:
 
-- Email authentication using SPF, DKIM, and DMARC
-- Secure email gateways and cloud email protection
-- Attachment and URL analysis
-- Detection of impersonation, display-name abuse, and look-alike domains
-- External-sender warnings where appropriate
+ - Email authentication using SPF, DKIM, and DMARC
+ - Secure email gateways and cloud email protection
+ - Attachment and URL analysis
+ - Detection of impersonation, display-name abuse, and look-alike domains
+ - External-sender warnings where appropriate
 
 These controls reduce exposure but cannot identify every deceptive message.
 
@@ -325,39 +327,43 @@ These controls reduce exposure but cannot identify every deceptive message.
 
 Use controls such as:
 
-- DNS filtering
-- Secure web gateways
-- URL reputation services
-- Browser reputation and safe-browsing features
-- Endpoint detection and response
-- Isolation or detonation of suspicious web content
+ - DNS filtering
+ - Secure web gateways
+ - URL reputation services
+ - Browser reputation and safe-browsing features
+ - Endpoint detection and response
+ - Isolation or detonation of suspicious web content
 
-These controls are strongest when a domain or page is already known to be malicious. Newly created or compromised websites may evade reputation-based detection.
+These controls are strongest when a domain or page is already known to be malicious. 
+Newly created or compromised websites may evade reputation-based detection.
 
 #### 3. Restrict sensitive data leaving the organization
 
 Data loss prevention can detect or block activities such as:
 
-- Uploading classified documents to unapproved websites
-- Copying customer information into unmanaged services
-- Sending sensitive files through personal email or cloud storage
-- Uploading corporate documents from a managed endpoint
+ - Uploading classified documents to unapproved websites
+ - Copying customer information into unmanaged services
+ - Sending sensitive files through personal email or cloud storage
+ - Uploading corporate documents from a managed endpoint
 
-However, data loss prevention has limits. It is usually more effective for corporate documents and structured data than for information that exists only in a user's memory. It may not reliably stop someone from manually entering a date of birth, identity number, or other personal fact into a website.
+However, data loss prevention has limits. 
+It is usually more effective for corporate documents and structured data than for information that exists only in a user's memory. 
+It may not reliably stop someone from manually entering a date of birth, identity number, or other personal fact into a website.
 
 #### 4. Establish clear information-handling rules
 
 Users need simple and verifiable rules, for example:
 
-- Do not provide confidential data through a link received in an unsolicited message.
-- Access business services through approved bookmarks, portals, or applications.
-- Verify unusual requests through a separate, trusted communication channel.
-- Do not share passwords, passkeys, one-time passwords, or recovery codes.
-- Treat unexpected requests for identity documents, payment information, or file uploads as suspicious.
+ - Do not provide confidential data through a link received in an unsolicited message.
+ - Access business services through approved bookmarks, portals, or applications.
+ - Verify unusual requests through a separate, trusted communication channel.
+ - Do not share passwords, passkeys, one-time passwords, or recovery codes.
+ - Treat unexpected requests for identity documents, payment information, or file uploads as suspicious.
 
 #### 5. Make reporting easy
 
-Provide a visible phishing-reporting function in the email client and a clear security contact. Fast reporting helps the security team block related messages, domains, and indicators before more users are affected.
+Provide a visible phishing-reporting function in the email client and a clear security contact. 
+Fast reporting helps the security team block related messages, domains, and indicators before more users are affected.
 
 #### 6. Use realistic awareness exercises
 
@@ -374,7 +380,7 @@ They should also cover:
 
 The purpose should be to improve recognition and reporting, not merely to count link clicks.
 
-## Recommendations
+## Comparison
 
 Here're the recommended four-objective model for an internal control framework.
 
@@ -428,5 +434,4 @@ It is to combine authentication, data, endpoint and business-process controls so
 
  - CISA, NSA, FBI and MS-ISAC, [Phishing Guidance: Stopping the Attack Cycle at Phase One](https://www.cisa.gov/sites/default/files/2025-03/Phishing%20Guidance%20-%20Stopping%20the%20Attack%20Cycle%20at%20Phase%20One%20508.pdf)
  - CISA / MITRE ATT&CK mapping, [Phishing for Information (T1598)](https://www.cisa.gov/eviction-strategies-tool/info-attack/T1598)
-
 
