@@ -266,9 +266,12 @@ Phishing request → victim is deceived
 > Nonetheless, phishing may serve as the delivery or social-engineering technique used to trigger exploitation of a CSRF vulnerability.
 
 
-## Why passkeys do not solve the second form
+## FAQ
 
-A passkey protects an authentication exchange. It does not decide whether a person should disclose information in an ordinary web form.
+**1. Why passkeys do not solve the second form**
+
+A passkey protects an authentication exchange. 
+It does not decide whether a person should disclose information in an ordinary web form.
 
 For example, a fraudulent website may ask the victim to enter:
 
@@ -283,86 +286,15 @@ There may be no login process for the passkey to protect. A password manager may
 
 This makes sensitive-information phishing a broader data-protection and human-decision problem.
 
-## Is user education the only protection?
+**2. Is user education the only protection?**
 
-No. Education remains important, but it should not be the only control. The objective should be to prevent attacks from reaching users, restrict inappropriate data disclosure, and make mistakes less damaging.
+No. Education remains important, but it should not be the only control. 
 
-### 1. Stop the phishing message
+The most effective way of protection should be to prevent attacks from reaching users, restrict inappropriate data disclosure, and make mistakes less damaging.
 
-Use controls such as:
+**3. How about other delivery methods?** 
 
-- Email authentication using SPF, DKIM, and DMARC
-- Secure email gateways and cloud email protection
-- Attachment and URL analysis
-- Detection of impersonation, display-name abuse, and look-alike domains
-- External-sender warnings where appropriate
-
-These controls reduce exposure but cannot identify every deceptive message.
-
-### 2. Prevent access to malicious destinations
-
-Use controls such as:
-
-- DNS filtering
-- Secure web gateways
-- URL reputation services
-- Browser reputation and safe-browsing features
-- Endpoint detection and response
-- Isolation or detonation of suspicious web content
-
-These controls are strongest when a domain or page is already known to be malicious. Newly created or compromised websites may evade reputation-based detection.
-
-### 3. Restrict sensitive data leaving the organization
-
-Data loss prevention can detect or block activities such as:
-
-- Uploading classified documents to unapproved websites
-- Copying customer information into unmanaged services
-- Sending sensitive files through personal email or cloud storage
-- Uploading corporate documents from a managed endpoint
-
-However, data loss prevention has limits. It is usually more effective for corporate documents and structured data than for information that exists only in a user's memory. It may not reliably stop someone from manually entering a date of birth, identity number, or other personal fact into a website.
-
-### 4. Establish clear information-handling rules
-
-Users need simple and verifiable rules, for example:
-
-- Do not provide confidential data through a link received in an unsolicited message.
-- Access business services through approved bookmarks, portals, or applications.
-- Verify unusual requests through a separate, trusted communication channel.
-- Do not share passwords, passkeys, one-time passwords, or recovery codes.
-- Treat unexpected requests for identity documents, payment information, or file uploads as suspicious.
-
-### 5. Make reporting easy
-
-Provide a visible phishing-reporting function in the email client and a clear security contact. Fast reporting helps the security team block related messages, domains, and indicators before more users are affected.
-
-### 6. Use realistic awareness exercises
-
-Awareness exercises should test more than fake login pages. They should also cover:
-
-- Requests for customer or employee data
-- Fake surveys and benefit forms
-- Invoice and payment redirection
-- QR-code phishing
-- Malicious OAuth consent
-- Requests to upload documents
-- Social engineering through phone calls or messaging platforms
-
-The purpose should be to improve recognition and reporting, not merely to count link clicks.
-
-## Recommended four-objective model for an internal control framework
-
-| Objective | Practical category | What the attacker wants | Main defensive focus |
-|---|---|---|---|
-| **Steal authentication** | **Credential phishing** | Credentials, authentication codes, or account access | Passkeys, password managers, phishing-resistant authentication, email/web filtering, session and recovery protection |
-| **Steal information** | **Phishing for information** | Sensitive or actionable information | Email/web filtering, data loss prevention, data-handling rules, verification, awareness |
-| **Compromise a system** | **Malware-based phishing** | Malicious code execution or endpoint compromise | Patching, application control, EDR, secure email/web controls, least privilege, segmentation |
-| **Induce a fraudulent action** | **Action / transaction phishing** | An authorized human performs a harmful business action | Independent verification, segregation of duties, dual approval, transaction controls, fraud monitoring |
-
-Formal frameworks do not necessarily use these four categories as a single taxonomy. This model deliberately classifies phishing by **attacker objective** because each objective maps cleanly to a different set of enterprise controls.
-
-### Objective and delivery method are separate dimensions
+Objective and delivery method are separate dimensions.
 
 Spear phishing, whaling, smishing, vishing, QR-code phishing and phishing through collaboration or social-media services should not be treated as additional objectives. They describe targeting or delivery.
 
@@ -375,9 +307,94 @@ Email attachment → malware → Malware-based phishing
 Voice call → fraudulent payment request → Action / transaction phishing
 ```
 
-## Key conclusion
+## Security Controls (6)
 
-A phishing defence should not focus only on whether a user clicks a link. A click can lead to very different outcomes. The more useful question is: **what does the attacker want to achieve after contact with the victim?**
+#### 1. Stop the phishing message
+
+Use controls such as:
+
+- Email authentication using SPF, DKIM, and DMARC
+- Secure email gateways and cloud email protection
+- Attachment and URL analysis
+- Detection of impersonation, display-name abuse, and look-alike domains
+- External-sender warnings where appropriate
+
+These controls reduce exposure but cannot identify every deceptive message.
+
+#### 2. Prevent access to malicious destinations
+
+Use controls such as:
+
+- DNS filtering
+- Secure web gateways
+- URL reputation services
+- Browser reputation and safe-browsing features
+- Endpoint detection and response
+- Isolation or detonation of suspicious web content
+
+These controls are strongest when a domain or page is already known to be malicious. Newly created or compromised websites may evade reputation-based detection.
+
+#### 3. Restrict sensitive data leaving the organization
+
+Data loss prevention can detect or block activities such as:
+
+- Uploading classified documents to unapproved websites
+- Copying customer information into unmanaged services
+- Sending sensitive files through personal email or cloud storage
+- Uploading corporate documents from a managed endpoint
+
+However, data loss prevention has limits. It is usually more effective for corporate documents and structured data than for information that exists only in a user's memory. It may not reliably stop someone from manually entering a date of birth, identity number, or other personal fact into a website.
+
+#### 4. Establish clear information-handling rules
+
+Users need simple and verifiable rules, for example:
+
+- Do not provide confidential data through a link received in an unsolicited message.
+- Access business services through approved bookmarks, portals, or applications.
+- Verify unusual requests through a separate, trusted communication channel.
+- Do not share passwords, passkeys, one-time passwords, or recovery codes.
+- Treat unexpected requests for identity documents, payment information, or file uploads as suspicious.
+
+#### 5. Make reporting easy
+
+Provide a visible phishing-reporting function in the email client and a clear security contact. Fast reporting helps the security team block related messages, domains, and indicators before more users are affected.
+
+#### 6. Use realistic awareness exercises
+
+Awareness exercises should test more than fake login pages. 
+They should also cover:
+
+ - Requests for customer or employee data
+ - Fake surveys and benefit forms
+ - Invoice and payment redirection
+ - QR-code phishing
+ - Malicious OAuth consent
+ - Requests to upload documents
+ - Social engineering through phone calls or messaging platforms
+
+The purpose should be to improve recognition and reporting, not merely to count link clicks.
+
+## Recommendations
+
+Here're the recommended four-objective model for an internal control framework.
+
+| Objective | Practical category | What the attacker wants | Main defensive focus |
+|---|---|---|---|
+| **Steal authentication** | **Credential phishing** | Credentials, authentication codes, or account access | Passkeys, password managers, phishing-resistant authentication, email/web filtering, session and recovery protection |
+| **Steal information** | **Phishing for information** | Sensitive or actionable information | Email/web filtering, data loss prevention, data-handling rules, verification, awareness |
+| **Compromise a system** | **Malware-based phishing** | Malicious code execution or endpoint compromise | Patching, application control, EDR, secure email/web controls, least privilege, segmentation |
+| **Induce a fraudulent action** | **Action / transaction phishing** | An authorized human performs a harmful business action | Independent verification, segregation of duties, dual approval, transaction controls, fraud monitoring |
+
+Formal frameworks do not necessarily use these four categories as a single taxonomy. 
+This model deliberately classifies phishing by **attacker objective** because each objective maps cleanly to a different set of enterprise controls.
+
+## Key Takeaways
+
+A phishing defence should not focus only on whether a user clicks a link. 
+
+A click can lead to very different outcomes. 
+
+The more useful question is: **what does the attacker want to achieve after contact with the victim?**
 
 ```text
                          PHISHING
@@ -385,8 +402,8 @@ A phishing defence should not focus only on whether a user clicks a link. A clic
           ┌─────────────────┼─────────────────┐
           │                 │                 │
           ▼                 ▼                 ▼
-   Steal authentication  Steal information  Compromise system
-   Credential phishing   Phishing for info  Malware-based phishing
+ Steal authentication   Steal information   Compromise system
+ Credential phishing    Phishing for info   Malware-based phishing
           │                 │                 │
           └─────────────────┼─────────────────┘
                             │
@@ -395,20 +412,21 @@ A phishing defence should not focus only on whether a user clicks a link. A clic
                  Action / transaction phishing
 ```
 
-The four objectives require different defensive strengths:
+The 4 forms of phishing attack require different defensive strengths:
 
-1. **Credential phishing** → passkeys, password managers and phishing-resistant authentication can provide particularly strong protection.
-2. **Phishing for information** → data controls, verification, web/email protection and user judgment remain important.
-3. **Malware-based phishing** → secure configuration, rapid patching, application control and endpoint detection are critical.
-4. **Action/transaction phishing** → business-process controls such as independent verification and dual authorization are essential.
+ 1. **Credential phishing**: passkeys, password managers and phishing-resistant authentication can provide particularly strong protection.
+ 1. **Phishing for information**: data controls, verification, web/email protection and user judgment remain important.
+ 1. **Malware-based phishing**: secure configuration, rapid patching, application control and endpoint detection are critical.
+ 1. **Action/transaction phishing**: business-process controls such as independent verification and dual authorization are essential.
 
 Across all four, secure email, web filtering, endpoint controls and easy phishing reporting provide common defensive layers.
 
-The strategic goal is not to expect users to recognize every attack. It is to combine authentication, data, endpoint and business-process controls so that human mistakes are less likely to become security incidents.
+The strategic goal is not to expect users to recognize every attack. 
+It is to combine authentication, data, endpoint and business-process controls so that human mistakes are less likely to become security incidents.
 
 ## References
 
-- CISA, NSA, FBI and MS-ISAC, *Phishing Guidance: Stopping the Attack Cycle at Phase One*: https://www.cisa.gov/sites/default/files/2025-03/Phishing%20Guidance%20-%20Stopping%20the%20Attack%20Cycle%20at%20Phase%20One%20508.pdf
-- CISA / MITRE ATT&CK mapping, *Phishing for Information (T1598)*: https://www.cisa.gov/eviction-strategies-tool/info-attack/T1598
+ - CISA, NSA, FBI and MS-ISAC, [Phishing Guidance: Stopping the Attack Cycle at Phase One](https://www.cisa.gov/sites/default/files/2025-03/Phishing%20Guidance%20-%20Stopping%20the%20Attack%20Cycle%20at%20Phase%20One%20508.pdf)
+ - CISA / MITRE ATT&CK mapping, [Phishing for Information (T1598)](https://www.cisa.gov/eviction-strategies-tool/info-attack/T1598)
 
 
