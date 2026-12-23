@@ -1,0 +1,307 @@
+---
+title: "Two Forms of Phishing: Credential Theft and Sensitive Information Theft"
+description: "A practical explanation of two common phishing objectives, their accepted names, and why passkeys alone cannot address both."
+date: 2026-11-23
+tags:
+  - phishing
+  - passkeys
+  - password-managers
+  - dlp
+status: draft
+---
+
+# Two Forms of Phishing: Credential Theft and Sensitive Information Theft
+
+Phishing is often discussed as if it were a single type of attack. In practice, phishing can pursue different objectives and therefore requires different security controls.
+
+Two important forms are:
+
+1. **Credential phishing**, where the attacker tries to steal authentication credentials.
+2. **Phishing for information**, where the attacker tries to obtain sensitive information directly from the victim.
+
+The distinction matters because passkeys and password managers provide strong protection against the first form, but they do not fully address the second.
+
+## What is phishing?
+
+Phishing is a social-engineering attack in which an attacker uses a deceptive message, website, form, phone call, or other communication to persuade a victim to take an unsafe action.
+
+The unsafe action may include:
+
+- Entering login credentials into a fake website
+- Disclosing personal, financial, customer, or corporate information
+- Approving an unexpected authentication request
+- Authorizing access through a malicious consent page
+- Making a fraudulent payment
+- Opening a malicious attachment or installing software
+
+This article focuses on the first two objectives: stealing authentication data and stealing other sensitive information.
+
+## Form 1: Credential phishing
+
+### Objective
+
+The attacker wants to obtain information that can be used to authenticate as the victim, such as:
+
+- Username and password
+- One-time password
+- Authentication recovery code
+- Security question answers
+- Session token or authenticated browser session
+
+### Typical attack flow
+
+```text
+Phishing message
+       ↓
+Link to a fake version of a familiar login page
+       ↓
+Victim enters authentication information
+       ↓
+Attacker captures or relays the information
+       ↓
+Attacker attempts to access the real service
+```
+
+For example, an email may claim that the victim's Microsoft 365 account requires urgent verification. The link leads to a website designed to resemble the genuine Microsoft sign-in page. Information entered into that page is sent to the attacker.
+
+### Common names
+
+This form is commonly called:
+
+- **Credential phishing**
+- **Credential harvesting**
+- **Credential-harvesting phishing**
+- **Phishing to obtain login credentials**
+
+For internal policies and security architecture documents, **credential phishing** is a clear and practical label.
+
+## How password managers and passkeys help
+
+### Password managers
+
+A password manager normally associates a saved password with the legitimate website's domain. If the victim visits an imitation domain, the password manager should not automatically fill the saved credentials.
+
+This provides a useful warning, but it is not absolute protection. A user may still manually copy or type a password into the fake website.
+
+### Passkeys
+
+Passkeys provide stronger protection because authentication is cryptographically bound to the legitimate website or service. A passkey registered for the legitimate site cannot normally be used on a look-alike phishing domain.
+
+Unlike a password, there is no reusable passkey secret that the user can type into a phishing form.
+
+Therefore:
+
+| Control | Protection against conventional credential phishing |
+|---|---|
+| Password manager | Strong mitigation, but users may bypass it |
+| Passkey | Very strong, phishing-resistant mitigation |
+
+Passkeys do not eliminate every account-takeover technique. Attackers may still use social engineering, account recovery abuse, malicious OAuth consent, endpoint compromise, or session theft. However, passkeys significantly reduce the classic fake-login-page attack path.
+
+## Form 2: Phishing for information
+
+### Objective
+
+The attacker wants the victim to disclose sensitive or actionable information directly.
+
+Examples include:
+
+- Identity card or passport details
+- Date of birth and home address
+- Bank account or payment-card information
+- Customer records
+- Employee information
+- Salary details or payslips
+- Internal documents
+- Business plans or confidential project information
+- One-time passwords or account recovery information
+
+### Typical attack flow
+
+```text
+Phishing message
+       ↓
+Link to a deceptive website or online form
+       ↓
+Victim is asked to provide sensitive information
+       ↓
+Victim submits the information
+       ↓
+Attacker collects and abuses it
+```
+
+The website does not need to be completely unknown. It may be:
+
+- A look-alike domain
+- A compromised legitimate website
+- An abused cloud-hosted form
+- A page hosted on a normally trusted service
+- A newly registered domain with no established reputation
+
+The important distinction is the attacker's objective, not whether the website is familiar.
+
+### Common and formal names
+
+The most useful name for this category is:
+
+- **Phishing for Information**
+
+This is also the name used by MITRE ATT&CK for technique **T1598**. MITRE's category includes attempts to obtain credentials or other actionable information, so it overlaps with credential phishing.
+
+For an internal control model, the following narrower label may be easier to understand:
+
+- **Sensitive-information phishing**
+
+However, this is a practical architectural label rather than the formal MITRE technique name.
+
+## Why passkeys do not solve the second form
+
+A passkey protects an authentication exchange. It does not decide whether a person should disclose information in an ordinary web form.
+
+For example, a fraudulent website may ask the victim to enter:
+
+- Full name
+- Identity card number
+- Mobile number
+- Salary
+- Bank details
+- A copy of a payslip
+
+There may be no login process for the passkey to protect. A password manager may also have no role because the requested information is not a saved password.
+
+This makes sensitive-information phishing a broader data-protection and human-decision problem.
+
+## Is user education the only protection?
+
+No. Education remains important, but it should not be the only control. The objective should be to prevent attacks from reaching users, restrict inappropriate data disclosure, and make mistakes less damaging.
+
+### 1. Stop the phishing message
+
+Use controls such as:
+
+- Email authentication using SPF, DKIM, and DMARC
+- Secure email gateways and cloud email protection
+- Attachment and URL analysis
+- Detection of impersonation, display-name abuse, and look-alike domains
+- External-sender warnings where appropriate
+
+These controls reduce exposure but cannot identify every deceptive message.
+
+### 2. Prevent access to malicious destinations
+
+Use controls such as:
+
+- DNS filtering
+- Secure web gateways
+- URL reputation services
+- Browser reputation and safe-browsing features
+- Endpoint detection and response
+- Isolation or detonation of suspicious web content
+
+These controls are strongest when a domain or page is already known to be malicious. Newly created or compromised websites may evade reputation-based detection.
+
+### 3. Restrict sensitive data leaving the organization
+
+Data loss prevention can detect or block activities such as:
+
+- Uploading classified documents to unapproved websites
+- Copying customer information into unmanaged services
+- Sending sensitive files through personal email or cloud storage
+- Uploading corporate documents from a managed endpoint
+
+However, data loss prevention has limits. It is usually more effective for corporate documents and structured data than for information that exists only in a user's memory. It may not reliably stop someone from manually entering a date of birth, identity number, or other personal fact into a website.
+
+### 4. Establish clear information-handling rules
+
+Users need simple and verifiable rules, for example:
+
+- Do not provide confidential data through a link received in an unsolicited message.
+- Access business services through approved bookmarks, portals, or applications.
+- Verify unusual requests through a separate, trusted communication channel.
+- Do not share passwords, passkeys, one-time passwords, or recovery codes.
+- Treat unexpected requests for identity documents, payment information, or file uploads as suspicious.
+
+### 5. Make reporting easy
+
+Provide a visible phishing-reporting function in the email client and a clear security contact. Fast reporting helps the security team block related messages, domains, and indicators before more users are affected.
+
+### 6. Use realistic awareness exercises
+
+Awareness exercises should test more than fake login pages. They should also cover:
+
+- Requests for customer or employee data
+- Fake surveys and benefit forms
+- Invoice and payment redirection
+- QR-code phishing
+- Malicious OAuth consent
+- Requests to upload documents
+- Social engineering through phone calls or messaging platforms
+
+The purpose should be to improve recognition and reporting, not merely to count link clicks.
+
+## Recommended terminology for an internal control model
+
+The following pair is simple, defensible, and useful for architecture and governance discussions:
+
+| Category | Definition | Main defensive focus |
+|---|---|---|
+| **Credential phishing** | Phishing intended to steal authentication credentials or gain account access | Passkeys, password managers, phishing-resistant authentication, email and web filtering |
+| **Phishing for information** | Phishing intended to persuade a victim to disclose sensitive or actionable information | Email and web filtering, data loss prevention, information-handling rules, verification, awareness, and reporting |
+
+A qualification should be documented: formal frameworks may treat credential theft as a form of phishing for information. The categories above deliberately separate the two because their strongest controls differ.
+
+## Key conclusion
+
+Passkeys can substantially reduce conventional credential phishing because they prevent authentication on an unrecognized phishing domain. Password managers also help by refusing to autofill credentials on mismatched domains.
+
+Neither control prevents a person from voluntarily entering other sensitive information into a deceptive form.
+
+A resilient phishing defence therefore needs layered controls:
+
+```text
+Credential phishing
+    → Passkeys and password managers
+    → Email, web, browser, and endpoint controls
+    → Account recovery and session protection
+
+Phishing for information
+    → Email, web, browser, and endpoint controls
+    → Data loss prevention and information-handling rules
+    → Independent verification, awareness, and easy reporting
+```
+
+The strategic goal is not to expect users to recognize every attack. It is to use technology and process controls so that a user mistake is less likely and less damaging.
+
+## References
+
+- CISA, NSA, FBI and MS-ISAC, *Phishing Guidance: Stopping the Attack Cycle at Phase One*: https://www.cisa.gov/sites/default/files/2025-03/Phishing%20Guidance%20-%20Stopping%20the%20Attack%20Cycle%20at%20Phase%20One%20508.pdf
+- CISA / MITRE ATT&CK mapping, *Phishing for Information (T1598)*: https://www.cisa.gov/eviction-strategies-tool/info-attack/T1598
+
+
+
+                    PHISHING
+                       │
+          ┌────────────┴────────────┐
+          │                         │
+   Steal authentication       Steal information
+          │                         │
+          ▼                         ▼
+   Fake login page            Deceptive form/site
+          │                         │
+    ┌─────┴─────┐          ┌────────┴────────┐
+    │           │          │                 │
+Password     Passkey    Web/email           DLP
+Manager                 filtering            │
+    │           │          │                 │
+    └─────┬─────┘          └────────┬────────┘
+          │                         │
+     Very strong              Partial protection
+     protection                    │
+                                  ▼
+                           User awareness
+                           still important
+
+
+
+
+
