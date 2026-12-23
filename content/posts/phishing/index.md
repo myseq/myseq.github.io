@@ -51,11 +51,11 @@ Here, we separates phishing into 4 primary forms based on their objectives:
 : Credential phishing.
 : The attacker wants to obtain information that can be used to authenticate as the victim, such as:
 
- - Username and password
- - One-time password
- - Authentication recovery code
- - Security question answers
- - Session token or authenticated browser session
+     - Username and password
+     - One-time password
+     - Authentication recovery code
+     - Security question answers
+     - Session token or authenticated browser session
 
 ### Attack Flow
 
@@ -71,14 +71,14 @@ Attacker captures or relays the information
 Attacker attempts to access the real service
 ```
 
-For example, an email may claim that the victim's Microsoft 365 account requires urgent verification. 
+For example, an email may *claim* that the victim's Microsoft 365 account requires urgent verification. 
 The link leads to a website designed to resemble the genuine Microsoft sign-in page in which is a faked-login page. 
-Login credential (username/password) entered into that page is sent to the attacker.
+Login credential (username/password) entered by victim into that page is *sent* to the attacker.
 
 {{< alert icon="fire" >}}
 **Credential Phishing**
 
-This is also commonly known as: - **Credential phishing** - **Credential harvesting** - **Credential-harvesting phishing** - **Phishing to obtain login credentials**
+This is also commonly known as: **Credential phishing**, **Credential harvesting**, **Credential-harvesting phishing**, **Phishing to obtain login credentials**
 {{< /alert >}}
 
 ### Mitigation
@@ -88,6 +88,7 @@ This form of phishing can be mitigated by **Password Managers** and **Passkeys**
 **Password managers**
 
 A password manager normally associates a saved password with the legitimate website's domain.
+
 If the victim visits an imitation domain, the password manager should not automatically fill the saved credentials.
 
 This provides a useful warning, but it is not absolute protection. 
@@ -96,11 +97,9 @@ A user may still manually copy or type a password into the fake website.
 **Passkeys**
 
 Passkeys provide stronger protection because authentication is cryptographically bound to the legitimate website or service. 
-A passkey registered for the legitimate site cannot normally be used on a look-alike phishing domain.
+A passkey ***registered*** for the legitimate site cannot normally be used on a look-alike phishing domain.
 
 Unlike a password, there is no reusable passkey secret that the user can type into a phishing form.
-
-Therefore:
 
 | Control | Protection against conventional credential phishing |
 |---|---|
@@ -108,16 +107,15 @@ Therefore:
 | Passkey | Very strong, phishing-resistant mitigation |
 
 Passkeys do not eliminate every account-takeover technique. 
+
 Attackers may still use social engineering, account recovery abuse, malicious OAuth consent, endpoint compromise, or session theft. 
 However, passkeys significantly reduce the classic fake-login-page attack path.
 
 ## Form 2
 
+**Objective**
 : Phishing for information
-
-### Objective
-
-The attacker wants the victim to disclose sensitive or actionable information directly.
+: The attacker wants the victim to disclose sensitive or actionable information directly.
 
 Examples include:
 
