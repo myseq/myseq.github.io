@@ -15,4 +15,7 @@ draft: false
 
 {{< github repo="threerocks/physics-christmas-tree" showThumbnail=false >}}
 
+## Links
+
+ - [物理公式圣诞树](https://threerocks.github.io/physics-christmas-tree/)
 
